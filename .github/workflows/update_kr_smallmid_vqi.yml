@@ -1,0 +1,43 @@
+name: Update KR Small-Mid VQI Screener
+
+on:
+  schedule:
+    - cron: '10 7 * * 1,5'  # 월·금 16:10 KST (한국장 마감 직후)
+  workflow_dispatch:
+    inputs:
+      force_seal:
+        description: '신규 분기 코호트 강제 봉인 (true/false)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  run-kr-vqi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests pandas numpy python-dotenv
+      - name: Run KR Small-Mid VQI Pipeline
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.force_seal }}" = "true" ]; then
+            python kr_smallmid_vqi_pipeline.py --force-seal
+          else
+            python kr_smallmid_vqi_pipeline.py
+          fi
+      - name: Commit & Push Outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/kr_smallmid_vqi_report.html kr_smallmid_vqi_top20.csv kr_smallmid_vqi_full.csv kr_smallmid_signals_log.csv kr_dart_cache.json
+          if ! git diff --staged --quiet; then
+            git commit -m "Update KR Small-Mid VQI v1.0 report & sealed log"
+            git pull --rebase
+            git push
+          fi
