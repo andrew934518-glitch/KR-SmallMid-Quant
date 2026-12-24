@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>KR_SmallMid_VQI v1.0 Dashboard</title>
+<title>KR_SmallMid_VQI v1.1 Dashboard</title>
 <style>
   :root {
     --bg: #0f172a; --card: #1e293b; --line: #334155;
@@ -66,6 +66,10 @@
   tr:last-child td { border-bottom: none; }
   tr:hover td { background: rgba(56,189,248,.06); }
   .stk-name { font-weight: 600; color: #f8fafc; }
+  .sec-tag {
+    font-size: 9.5px; font-weight: 500; color: #cbd5e1;
+    background: rgba(148,163,184,.16); padding: 1px 5px; border-radius: 3px; margin-left: 4px;
+  }
   .stk-sub { font-size: 10px; color: var(--muted); }
   .badge-kospi { color: #60a5fa; font-weight: 700; }
   .badge-kosdaq { color: #c084fc; font-weight: 700; }
@@ -81,6 +85,7 @@
   .act-new { background: rgba(34,197,94,.18); color: #4ade80; }
   .act-keep { background: rgba(56,189,248,.16); color: #38bdf8; }
   .act-buf { background: rgba(251,191,36,.18); color: #fcd34d; }
+  .act-cap { background: rgba(244,114,182,.18); color: #f472b6; }
   .act-wait { background: rgba(148,163,184,.15); color: #cbd5e1; }
   .gate-grid {
     display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 10px;
@@ -100,8 +105,8 @@
 <body>
   <div class="header">
     <div class="title-wrap">
-      <h1>🇰🇷 KR_SmallMid_VQI v1.0 — 한국 중소형주 VQI 멀티팩터</h1>
-      <div class="sub">갱신: 2026-12-24 19:49 KST · OpenDART TTM + Naver 수정주가 · 밸류(45) + 퀄리티(35) + 추세(20)</div>
+      <h1>🇰🇷 KR_SmallMid_VQI v1.1 — 한국 중소형주 VQI 멀티팩터</h1>
+      <div class="sub">갱신: 2026-12-24 20:18 KST · OpenDART TTM(EV 비지배지분·하한50% 보정) · 밸류(45)+퀄리티(35)+추세(20) · 업종캡 3</div>
     </div>
     <div class="pills">
       <span class="pill" style="border-color:#ef4444;color:#ef4444">레짐: DEFENSIVE (주식 50% / 현금 50%)</span>
@@ -112,13 +117,13 @@
   <div class="kpi-grid">
     <div class="kpi">
       <div class="k-lbl">1단계 유니버스 (시총 500억~2조 · 유동성≥5억)</div>
-      <div class="k-val">747 <span class="muted" style="font-size:11px">/ 4,344종목</span></div>
-      <div class="k-sub">금융·지주·스팩·우선주·12M 하위 20% 제외 → DART 조회 549종목</div>
+      <div class="k-val">747 <span class="muted" style="font-size:11px">/ 4,345종목</span></div>
+      <div class="k-sub">금융·지주·스팩·12M 하위20% 제외 → DART 조회 596종목</div>
     </div>
     <div class="kpi">
       <div class="k-lbl">2단계 한국형 배제 게이트 통과</div>
-      <div class="k-val" style="color:#4ade80">204종목</div>
-      <div class="k-sub">적자·발생액(194) · 희석(54) · 부채(286) 차단</div>
+      <div class="k-val" style="color:#4ade80">251종목</div>
+      <div class="k-sub">적자·발생액(226) · 희석(61) · 순차입/부채(135) 차단</div>
     </div>
     <div class="kpi">
       <div class="k-lbl">KOSPI / KOSDAQ 200일선 레짐</div>
@@ -126,16 +131,16 @@
       <div class="k-sub">코스피·코스닥 동시 200일선 이탈 → 신규 매수 보류, 주식 50% / 현금·단기채 50%</div>
     </div>
     <div class="kpi">
-      <div class="k-lbl">포트폴리오 규칙 (연 4회 · 버퍼 35위)</div>
+      <div class="k-lbl">포트폴리오 규칙 (연 4회 · 업종캡 3 · 버퍼 35위)</div>
       <div class="k-val">20종목 × 2.5%</div>
-      <div class="k-sub">정기공시 직후(4/5/8/11월) 교체 · 매도세 0.20% 회전율 통제</div>
+      <div class="k-sub">주요 업종: 식음료(3) · 교육서비스(3) · 섬유·의류(2) · 도매·상사(2) · 의료·정밀기기(2)</div>
     </div>
   </div>
 
   <div class="tabs">
     <div class="tab-btns">
       <button class="tab-btn active" onclick="switchTab('tab1', this)">1. 최종 포트폴리오 Top 20</button>
-      <button class="tab-btn" onclick="switchTab('tab2', this)">2. 버퍼·차선 후보 (21~40위)</button>
+      <button class="tab-btn" onclick="switchTab('tab2', this)">2. 버퍼·차선 후보 (차순위 20)</button>
       <button class="tab-btn" onclick="switchTab('tab3', this)">3. 분기 봉인 로그 & 게이트 진단</button>
     </div>
     <div class="muted" style="font-size:10.5px">단위: EV/EBIT·PBR(배), FCF·GP/A·OPM개선·6M-1M·120MA(%)</div>
@@ -146,7 +151,7 @@
       <table>
         <thead>
           <tr>
-            <th class="num">#</th><th>종목 (시장 · 코드 · 공시)</th><th class="num">시총</th>
+            <th class="num">#</th><th>종목 (업종 · 시장 · 공시)</th><th class="num">시총</th>
             <th class="num">현재가</th><th class="num">목표비중</th><th class="num">VQI점수</th>
             <th class="num">EV/EBIT</th><th class="num">FCF수익</th><th class="num">PBR</th>
             <th class="num">GP/A</th><th class="num">OPM YoY</th><th class="num">6M-1M</th>
@@ -157,14 +162,35 @@
             <tr>
               <td class="num">1</td>
               <td>
-                <div class="stk-name">지어소프트</div>
+                <div class="stk-name">슈피겐코리아 <span class="sec-tag">기타제조</span></div>
+                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 192440 · 2026.3Q(CFS)</div>
+              </td>
+              <td class="num">772억</td>
+              <td class="num">12,940</td>
+              <td class='num strong'>2.5%</td>
+              <td class="num score-cell">88.7</td>
+              <td class="num">0.7x</td>
+              <td class="num">73.1%</td>
+              <td class="num">0.1x</td>
+              <td class="num">53.6%</td>
+              <td class="num pos">+4.3%</td>
+              <td class="num pos">+7.2%</td>
+              <td class="num pos">▲+26.7%</td>
+              <td><span class="badge act-new">초기 편입</span></td>
+            </tr>
+            
+
+            <tr>
+              <td class="num">2</td>
+              <td>
+                <div class="stk-name">지어소프트 <span class="sec-tag">SW·게임·출판</span></div>
                 <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 051160 · 2026.3Q(CFS)</div>
               </td>
               <td class="num">2,286억</td>
               <td class="num">18,240</td>
               <td class='num strong'>2.5%</td>
-              <td class="num score-cell">84.7</td>
-              <td class="num">1.7x</td>
+              <td class="num score-cell">82.8</td>
+              <td class="num">4.1x</td>
               <td class="num">15.3%</td>
               <td class="num">1.5x</td>
               <td class="num">45.4%</td>
@@ -176,16 +202,16 @@
             
 
             <tr>
-              <td class="num">2</td>
+              <td class="num">3</td>
               <td>
-                <div class="stk-name">LF</div>
+                <div class="stk-name">LF <span class="sec-tag">섬유·의류</span></div>
                 <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 093050 · 2026.3Q(CFS)</div>
               </td>
               <td class="num">7,368억</td>
               <td class="num">25,200</td>
               <td class='num strong'>2.5%</td>
-              <td class="num score-cell">80.8</td>
-              <td class="num">1.6x</td>
+              <td class="num score-cell">81.4</td>
+              <td class="num">2.2x</td>
               <td class="num">20.8%</td>
               <td class="num">0.4x</td>
               <td class="num">37.8%</td>
@@ -197,43 +223,22 @@
             
 
             <tr>
-              <td class="num">3</td>
-              <td>
-                <div class="stk-name">디지털대성</div>
-                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 068930 · 2026.3Q(CFS)</div>
-              </td>
-              <td class="num">2,756억</td>
-              <td class="num">10,140</td>
-              <td class='num strong'>2.5%</td>
-              <td class="num score-cell">78.8</td>
-              <td class="num">4.8x</td>
-              <td class="num">23.8%</td>
-              <td class="num">1.6x</td>
-              <td class="num">34.4%</td>
-              <td class="num pos">+4.5%</td>
-              <td class="num pos">+43.4%</td>
-              <td class="num pos">▲+13.2%</td>
-              <td><span class="badge act-new">초기 편입</span></td>
-            </tr>
-            
-
-            <tr>
               <td class="num">4</td>
               <td>
-                <div class="stk-name">빙그레</div>
+                <div class="stk-name">빙그레 <span class="sec-tag">식음료</span></div>
                 <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 005180 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">7,268억</td>
-              <td class="num">82,200</td>
+              <td class="num">7,286억</td>
+              <td class="num">82,400</td>
               <td class='num strong'>2.5%</td>
-              <td class="num score-cell">78.2</td>
+              <td class="num score-cell">79.6</td>
               <td class="num">3.6x</td>
-              <td class="num">13.9%</td>
+              <td class="num">13.8%</td>
               <td class="num">0.9x</td>
               <td class="num">39.0%</td>
               <td class="num pos">+3.2%</td>
               <td class="num pos">+20.9%</td>
-              <td class="num pos">▲+4.2%</td>
+              <td class="num pos">▲+4.5%</td>
               <td><span class="badge act-new">초기 편입</span></td>
             </tr>
             
@@ -241,20 +246,20 @@
             <tr>
               <td class="num">5</td>
               <td>
-                <div class="stk-name">TYM</div>
-                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 002900 · 2026.3Q(CFS)</div>
+                <div class="stk-name">디지털대성 <span class="sec-tag">교육서비스</span></div>
+                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 068930 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">3,002억</td>
-              <td class="num">7,250</td>
+              <td class="num">2,734억</td>
+              <td class="num">10,110</td>
               <td class='num strong'>2.5%</td>
-              <td class="num score-cell">76.0</td>
-              <td class="num">3.8x</td>
-              <td class="num">12.2%</td>
-              <td class="num">0.6x</td>
-              <td class="num">32.0%</td>
-              <td class="num pos">+3.5%</td>
-              <td class="num pos">+13.5%</td>
-              <td class="num pos">▲+9.6%</td>
+              <td class="num score-cell">78.5</td>
+              <td class="num">5.5x</td>
+              <td class="num">24.0%</td>
+              <td class="num">1.6x</td>
+              <td class="num">34.4%</td>
+              <td class="num pos">+4.5%</td>
+              <td class="num pos">+43.4%</td>
+              <td class="num pos">▲+12.9%</td>
               <td><span class="badge act-new">초기 편입</span></td>
             </tr>
             
@@ -262,14 +267,35 @@
             <tr>
               <td class="num">6</td>
               <td>
-                <div class="stk-name">신세계 I&amp;C</div>
+                <div class="stk-name">TYM <span class="sec-tag">기계·장비</span></div>
+                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 002900 · 2026.3Q(CFS)</div>
+              </td>
+              <td class="num">3,014억</td>
+              <td class="num">7,280</td>
+              <td class='num strong'>2.5%</td>
+              <td class="num score-cell">77.3</td>
+              <td class="num">3.8x</td>
+              <td class="num">12.2%</td>
+              <td class="num">0.6x</td>
+              <td class="num">32.0%</td>
+              <td class="num pos">+3.5%</td>
+              <td class="num pos">+13.5%</td>
+              <td class="num pos">▲+10.0%</td>
+              <td><span class="badge act-new">초기 편입</span></td>
+            </tr>
+            
+
+            <tr>
+              <td class="num">7</td>
+              <td>
+                <div class="stk-name">신세계 I&amp;C <span class="sec-tag">IT서비스·SI</span></div>
                 <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 035510 · 2026.3Q(CFS)</div>
               </td>
               <td class="num">2,352억</td>
               <td class="num">17,340</td>
               <td class='num strong'>2.5%</td>
-              <td class="num score-cell">75.6</td>
-              <td class="num">2.0x</td>
+              <td class="num score-cell">77.0</td>
+              <td class="num">2.1x</td>
               <td class="num">32.2%</td>
               <td class="num">0.5x</td>
               <td class="num">19.1%</td>
@@ -281,16 +307,58 @@
             
 
             <tr>
-              <td class="num">7</td>
+              <td class="num">8</td>
               <td>
-                <div class="stk-name">멀티캠퍼스</div>
+                <div class="stk-name">경동나비엔 <span class="sec-tag">전기장비</span></div>
+                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 009450 · 2026.3Q(CFS)</div>
+              </td>
+              <td class="num">9,674억</td>
+              <td class="num">66,400</td>
+              <td class='num strong'>2.5%</td>
+              <td class="num score-cell">76.1</td>
+              <td class="num">5.0x</td>
+              <td class="num">12.6%</td>
+              <td class="num">1.1x</td>
+              <td class="num">46.0%</td>
+              <td class="num pos">+4.6%</td>
+              <td class="num neg">-4.3%</td>
+              <td class="num pos">▲+6.1%</td>
+              <td><span class="badge act-new">초기 편입</span></td>
+            </tr>
+            
+
+            <tr>
+              <td class="num">9</td>
+              <td>
+                <div class="stk-name">한섬 <span class="sec-tag">섬유·의류</span></div>
+                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 020000 · 2026.3Q(CFS)</div>
+              </td>
+              <td class="num">3,744억</td>
+              <td class="num">17,840</td>
+              <td class='num strong'>2.5%</td>
+              <td class="num score-cell">75.3</td>
+              <td class="num">5.8x</td>
+              <td class="num">46.9%</td>
+              <td class="num">0.3x</td>
+              <td class="num">50.8%</td>
+              <td class="num pos">+1.4%</td>
+              <td class="num neg">-15.7%</td>
+              <td class="num neg">▼-2.8%</td>
+              <td><span class="badge act-new">초기 편입</span></td>
+            </tr>
+            
+
+            <tr>
+              <td class="num">10</td>
+              <td>
+                <div class="stk-name">멀티캠퍼스 <span class="sec-tag">교육서비스</span></div>
                 <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 067280 · 2026.3Q(CFS)</div>
               </td>
               <td class="num">1,808억</td>
               <td class="num">30,500</td>
               <td class='num strong'>2.5%</td>
-              <td class="num score-cell">75.0</td>
-              <td class="num">1.2x</td>
+              <td class="num score-cell">74.8</td>
+              <td class="num">3.1x</td>
               <td class="num">20.9%</td>
               <td class="num">0.8x</td>
               <td class="num">28.0%</td>
@@ -302,85 +370,22 @@
             
 
             <tr>
-              <td class="num">8</td>
-              <td>
-                <div class="stk-name">경동나비엔</div>
-                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 009450 · 2026.3Q(CFS)</div>
-              </td>
-              <td class="num">9,659억</td>
-              <td class="num">66,300</td>
-              <td class='num strong'>2.5%</td>
-              <td class="num score-cell">74.9</td>
-              <td class="num">4.9x</td>
-              <td class="num">12.6%</td>
-              <td class="num">1.1x</td>
-              <td class="num">46.0%</td>
-              <td class="num pos">+4.6%</td>
-              <td class="num neg">-4.3%</td>
-              <td class="num pos">▲+5.9%</td>
-              <td><span class="badge act-new">초기 편입</span></td>
-            </tr>
-            
-
-            <tr>
-              <td class="num">9</td>
-              <td>
-                <div class="stk-name">한섬</div>
-                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 020000 · 2026.3Q(CFS)</div>
-              </td>
-              <td class="num">3,749억</td>
-              <td class="num">17,860</td>
-              <td class='num strong'>2.5%</td>
-              <td class="num score-cell">74.9</td>
-              <td class="num">5.8x</td>
-              <td class="num">46.8%</td>
-              <td class="num">0.3x</td>
-              <td class="num">50.8%</td>
-              <td class="num pos">+1.4%</td>
-              <td class="num neg">-15.7%</td>
-              <td class="num neg">▼-2.7%</td>
-              <td><span class="badge act-new">초기 편입</span></td>
-            </tr>
-            
-
-            <tr>
-              <td class="num">10</td>
-              <td>
-                <div class="stk-name">메가스터디교육</div>
-                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 215200 · 2026.3Q(CFS)</div>
-              </td>
-              <td class="num">4,447억</td>
-              <td class="num">42,900</td>
-              <td class='num strong'>2.5%</td>
-              <td class="num score-cell">74.3</td>
-              <td class="num">4.4x</td>
-              <td class="num">32.2%</td>
-              <td class="num">0.8x</td>
-              <td class="num">52.9%</td>
-              <td class="num neg">-0.6%</td>
-              <td class="num pos">+8.8%</td>
-              <td class="num pos">▲+10.7%</td>
-              <td><span class="badge act-new">초기 편입</span></td>
-            </tr>
-            
-
-            <tr>
               <td class="num">11</td>
               <td>
-                <div class="stk-name">에스텍</div>
+                <div class="stk-name">에스텍 <span class="sec-tag">전자·반도체</span></div>
                 <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 069510 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">2,995억</td>
-              <td class="num">27,450</td>
+              <td class="num">2,989억</td>
+              <td class="num">27,400</td>
               <td class='num strong'>2.5%</td>
-              <td class="num score-cell">73.8</td>
+              <td class="num score-cell">74.7</td>
               <td class="num">4.1x</td>
-              <td class="num">23.1%</td>
+              <td class="num">23.2%</td>
               <td class="num">1.2x</td>
               <td class="num">23.2%</td>
               <td class="num neg">-1.3%</td>
               <td class="num pos">+108.2%</td>
-              <td class="num pos">▲+66.7%</td>
+              <td class="num pos">▲+66.4%</td>
               <td><span class="badge act-new">초기 편입</span></td>
             </tr>
             
@@ -388,13 +393,13 @@
             <tr>
               <td class="num">12</td>
               <td>
-                <div class="stk-name">아가방컴퍼니</div>
+                <div class="stk-name">아가방컴퍼니 <span class="sec-tag">도매·상사</span></div>
                 <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 013990 · 2026.3Q(CFS)</div>
               </td>
               <td class="num">1,635억</td>
               <td class="num">4,970</td>
               <td class='num strong'>2.5%</td>
-              <td class="num score-cell">73.3</td>
+              <td class="num score-cell">74.7</td>
               <td class="num">7.4x</td>
               <td class="num">12.3%</td>
               <td class="num">0.9x</td>
@@ -409,20 +414,20 @@
             <tr>
               <td class="num">13</td>
               <td>
-                <div class="stk-name">동방메디컬</div>
-                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 240550 · 2026.3Q(CFS)</div>
+                <div class="stk-name">메가스터디교육 <span class="sec-tag">교육서비스</span></div>
+                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 215200 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">1,451억</td>
-              <td class="num">6,930</td>
+              <td class="num">4,447억</td>
+              <td class="num">42,900</td>
               <td class='num strong'>2.5%</td>
-              <td class="num score-cell">72.7</td>
-              <td class="num">4.9x</td>
-              <td class="num">11.4%</td>
-              <td class="num">1.1x</td>
-              <td class="num">24.1%</td>
-              <td class="num pos">+3.8%</td>
-              <td class="num pos">+12.6%</td>
-              <td class="num pos">▲+17.9%</td>
+              <td class="num score-cell">74.6</td>
+              <td class="num">4.6x</td>
+              <td class="num">32.2%</td>
+              <td class="num">0.8x</td>
+              <td class="num">52.9%</td>
+              <td class="num neg">-0.6%</td>
+              <td class="num pos">+8.8%</td>
+              <td class="num pos">▲+10.7%</td>
               <td><span class="badge act-new">초기 편입</span></td>
             </tr>
             
@@ -430,13 +435,34 @@
             <tr>
               <td class="num">14</td>
               <td>
-                <div class="stk-name">에스앤디</div>
+                <div class="stk-name">동방메디컬 <span class="sec-tag">의료·정밀기기</span></div>
+                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 240550 · 2026.3Q(CFS)</div>
+              </td>
+              <td class="num">1,453억</td>
+              <td class="num">6,940</td>
+              <td class='num strong'>2.5%</td>
+              <td class="num score-cell">74.0</td>
+              <td class="num">5.0x</td>
+              <td class="num">11.4%</td>
+              <td class="num">1.1x</td>
+              <td class="num">24.1%</td>
+              <td class="num pos">+3.8%</td>
+              <td class="num pos">+12.6%</td>
+              <td class="num pos">▲+18.1%</td>
+              <td><span class="badge act-new">초기 편입</span></td>
+            </tr>
+            
+
+            <tr>
+              <td class="num">15</td>
+              <td>
+                <div class="stk-name">에스앤디 <span class="sec-tag">식음료</span></div>
                 <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 260970 · 2026.3Q(OFS)</div>
               </td>
               <td class="num">1,498억</td>
               <td class="num">51,800</td>
               <td class='num strong'>2.5%</td>
-              <td class="num score-cell">72.2</td>
+              <td class="num score-cell">73.5</td>
               <td class="num">3.4x</td>
               <td class="num">21.0%</td>
               <td class="num">1.5x</td>
@@ -449,43 +475,22 @@
             
 
             <tr>
-              <td class="num">15</td>
-              <td>
-                <div class="stk-name">이노션</div>
-                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 214320 · 2026.3Q(CFS)</div>
-              </td>
-              <td class="num">6,880억</td>
-              <td class="num">17,200</td>
-              <td class='num strong'>2.5%</td>
-              <td class="num score-cell">71.5</td>
-              <td class="num">0.8x</td>
-              <td class="num">13.4%</td>
-              <td class="num">0.6x</td>
-              <td class="num">40.5%</td>
-              <td class="num pos">+0.7%</td>
-              <td class="num neg">-8.2%</td>
-              <td class="num neg">▼-5.0%</td>
-              <td><span class="badge act-new">초기 편입</span></td>
-            </tr>
-            
-
-            <tr>
               <td class="num">16</td>
               <td>
-                <div class="stk-name">코리아에프티</div>
+                <div class="stk-name">코리아에프티 <span class="sec-tag">자동차·부품</span></div>
                 <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 123410 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">1,651억</td>
-              <td class="num">5,930</td>
+              <td class="num">1,654억</td>
+              <td class="num">5,940</td>
               <td class='num strong'>2.5%</td>
-              <td class="num score-cell">71.5</td>
-              <td class="num">4.1x</td>
+              <td class="num score-cell">72.8</td>
+              <td class="num">4.3x</td>
               <td class="num">17.9%</td>
               <td class="num">0.6x</td>
               <td class="num">27.1%</td>
               <td class="num pos">+0.1%</td>
               <td class="num neg">-7.6%</td>
-              <td class="num pos">▲+9.9%</td>
+              <td class="num pos">▲+10.1%</td>
               <td><span class="badge act-new">초기 편입</span></td>
             </tr>
             
@@ -493,20 +498,20 @@
             <tr>
               <td class="num">17</td>
               <td>
-                <div class="stk-name">유니퀘스트</div>
+                <div class="stk-name">유니퀘스트 <span class="sec-tag">도매·상사</span></div>
                 <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 077500 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">2,966억</td>
-              <td class="num">13,730</td>
+              <td class="num">2,974억</td>
+              <td class="num">13,770</td>
               <td class='num strong'>2.5%</td>
-              <td class="num score-cell">70.6</td>
+              <td class="num score-cell">72.3</td>
               <td class="num">4.4x</td>
-              <td class="num">16.4%</td>
+              <td class="num">16.3%</td>
               <td class="num">1.0x</td>
               <td class="num">16.6%</td>
               <td class="num pos">+2.1%</td>
               <td class="num pos">+49.9%</td>
-              <td class="num pos">▲+54.9%</td>
+              <td class="num pos">▲+55.4%</td>
               <td><span class="badge act-new">초기 편입</span></td>
             </tr>
             
@@ -514,20 +519,20 @@
             <tr>
               <td class="num">18</td>
               <td>
-                <div class="stk-name">키다리스튜디오</div>
-                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 020120 · 2026.3Q(CFS)</div>
+                <div class="stk-name">롯데웰푸드 <span class="sec-tag">식음료</span></div>
+                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 280360 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">1,564억</td>
-              <td class="num">4,220</td>
+              <td class="num">12,988억</td>
+              <td class="num">141,100</td>
               <td class='num strong'>2.5%</td>
-              <td class="num score-cell">70.5</td>
-              <td class="num">5.7x</td>
-              <td class="num">15.9%</td>
-              <td class="num">0.8x</td>
-              <td class="num">32.6%</td>
-              <td class="num pos">+2.3%</td>
-              <td class="num pos">+12.5%</td>
-              <td class="num neg">▼-10.5%</td>
+              <td class="num score-cell">72.3</td>
+              <td class="num">7.3x</td>
+              <td class="num">10.5%</td>
+              <td class="num">0.6x</td>
+              <td class="num">26.4%</td>
+              <td class="num pos">+1.5%</td>
+              <td class="num pos">+43.2%</td>
+              <td class="num pos">▲+12.9%</td>
               <td><span class="badge act-new">초기 편입</span></td>
             </tr>
             
@@ -535,20 +540,20 @@
             <tr>
               <td class="num">19</td>
               <td>
-                <div class="stk-name">뷰웍스</div>
+                <div class="stk-name">뷰웍스 <span class="sec-tag">의료·정밀기기</span></div>
                 <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 100120 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">2,548억</td>
-              <td class="num">28,400</td>
+              <td class="num">2,561억</td>
+              <td class="num">28,550</td>
               <td class='num strong'>2.5%</td>
-              <td class="num score-cell">70.3</td>
+              <td class="num score-cell">72.2</td>
               <td class="num">5.4x</td>
-              <td class="num">9.6%</td>
+              <td class="num">9.5%</td>
               <td class="num">1.0x</td>
               <td class="num">32.1%</td>
               <td class="num pos">+6.5%</td>
               <td class="num pos">+9.9%</td>
-              <td class="num pos">▲+6.8%</td>
+              <td class="num pos">▲+7.3%</td>
               <td><span class="badge act-new">초기 편입</span></td>
             </tr>
             
@@ -556,20 +561,20 @@
             <tr>
               <td class="num">20</td>
               <td>
-                <div class="stk-name">에스넷</div>
-                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 038680 · 2026.3Q(CFS)</div>
+                <div class="stk-name">삐아 <span class="sec-tag">화학·소재</span></div>
+                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 451250 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">921억</td>
-              <td class="num">4,615</td>
+              <td class="num">791억</td>
+              <td class="num">8,040</td>
               <td class='num strong'>2.5%</td>
-              <td class="num score-cell">70.2</td>
-              <td class="num">2.9x</td>
-              <td class="num">14.7%</td>
-              <td class="num">0.8x</td>
-              <td class="num">22.7%</td>
-              <td class="num pos">+0.7%</td>
-              <td class="num neg">-3.9%</td>
-              <td class="num pos">▲+25.1%</td>
+              <td class="num score-cell">72.0</td>
+              <td class="num">7.1x</td>
+              <td class="num">13.1%</td>
+              <td class="num">1.8x</td>
+              <td class="num">76.6%</td>
+              <td class="num pos">+3.7%</td>
+              <td class="num pos">+6.2%</td>
+              <td class="num pos">▲+10.4%</td>
               <td><span class="badge act-new">초기 편입</span></td>
             </tr>
             </tbody>
@@ -582,7 +587,7 @@
       <table>
         <thead>
           <tr>
-            <th class="num">#</th><th>종목 (시장 · 코드 · 공시)</th><th class="num">시총</th>
+            <th class="num">#</th><th>종목 (업종 · 시장 · 공시)</th><th class="num">시총</th>
             <th class="num">현재가</th><th class="num">VQI점수</th>
             <th class="num">EV/EBIT</th><th class="num">FCF수익</th><th class="num">PBR</th>
             <th class="num">GP/A</th><th class="num">OPM YoY</th><th class="num">6M-1M</th>
@@ -593,20 +598,20 @@
             <tr>
               <td class="num">21</td>
               <td>
-                <div class="stk-name">현대그린푸드</div>
-                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 453340 · 2026.3Q(CFS)</div>
+                <div class="stk-name">키다리스튜디오 <span class="sec-tag">플랫폼·정보</span></div>
+                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 020120 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">6,377억</td>
-              <td class="num">20,100</td>
+              <td class="num">1,557억</td>
+              <td class="num">4,200</td>
               
-              <td class="num score-cell">69.9</td>
-              <td class="num">4.5x</td>
-              <td class="num">8.2%</td>
+              <td class="num score-cell">71.7</td>
+              <td class="num">5.7x</td>
+              <td class="num">16.0%</td>
               <td class="num">0.8x</td>
-              <td class="num">42.4%</td>
-              <td class="num pos">+0.6%</td>
-              <td class="num pos">+15.0%</td>
-              <td class="num pos">▲+4.8%</td>
+              <td class="num">32.6%</td>
+              <td class="num pos">+2.3%</td>
+              <td class="num pos">+12.5%</td>
+              <td class="num neg">▼-11.0%</td>
               <td><span class="badge act-buf">버퍼 존</span></td>
             </tr>
             
@@ -614,13 +619,34 @@
             <tr>
               <td class="num">22</td>
               <td>
-                <div class="stk-name">제이브이엠</div>
+                <div class="stk-name">이노션 <span class="sec-tag">광고·전문서비스</span></div>
+                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 214320 · 2026.3Q(CFS)</div>
+              </td>
+              <td class="num">6,876억</td>
+              <td class="num">17,190</td>
+              
+              <td class="num score-cell">71.4</td>
+              <td class="num">1.9x</td>
+              <td class="num">13.4%</td>
+              <td class="num">0.6x</td>
+              <td class="num">40.5%</td>
+              <td class="num pos">+0.7%</td>
+              <td class="num neg">-8.2%</td>
+              <td class="num neg">▼-5.1%</td>
+              <td><span class="badge act-buf">버퍼 존</span></td>
+            </tr>
+            
+
+            <tr>
+              <td class="num">23</td>
+              <td>
+                <div class="stk-name">제이브이엠 <span class="sec-tag">기계·장비</span></div>
                 <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 054950 · 2026.3Q(CFS)</div>
               </td>
               <td class="num">3,253억</td>
               <td class="num">27,800</td>
               
-              <td class="num score-cell">69.5</td>
+              <td class="num score-cell">71.3</td>
               <td class="num">5.2x</td>
               <td class="num">9.6%</td>
               <td class="num">1.3x</td>
@@ -633,43 +659,22 @@
             
 
             <tr>
-              <td class="num">23</td>
-              <td>
-                <div class="stk-name">미투온</div>
-                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 201490 · 2026.3Q(CFS)</div>
-              </td>
-              <td class="num">981억</td>
-              <td class="num">2,305</td>
-              
-              <td class="num score-cell">68.8</td>
-              <td class="num">1.4x</td>
-              <td class="num">23.2%</td>
-              <td class="num">0.7x</td>
-              <td class="num">19.8%</td>
-              <td class="num pos">+1.2%</td>
-              <td class="num pos">+24.0%</td>
-              <td class="num neg">▼-11.1%</td>
-              <td><span class="badge act-buf">버퍼 존</span></td>
-            </tr>
-            
-
-            <tr>
               <td class="num">24</td>
               <td>
-                <div class="stk-name">KTcs</div>
-                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 058850 · 2026.3Q(CFS)</div>
+                <div class="stk-name">현대그린푸드 <span class="sec-tag">소매·유통</span></div>
+                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 453340 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">1,058억</td>
-              <td class="num">2,555</td>
+              <td class="num">6,361억</td>
+              <td class="num">20,050</td>
               
-              <td class="num score-cell">68.3</td>
-              <td class="num">0.6x</td>
-              <td class="num">19.9%</td>
-              <td class="num">0.5x</td>
-              <td class="num">7.5%</td>
-              <td class="num pos">+0.5%</td>
-              <td class="num pos">+2.2%</td>
-              <td class="num pos">▲+14.3%</td>
+              <td class="num score-cell">70.8</td>
+              <td class="num">4.5x</td>
+              <td class="num">8.3%</td>
+              <td class="num">0.8x</td>
+              <td class="num">42.4%</td>
+              <td class="num pos">+0.6%</td>
+              <td class="num pos">+15.0%</td>
+              <td class="num pos">▲+4.6%</td>
               <td><span class="badge act-buf">버퍼 존</span></td>
             </tr>
             
@@ -677,20 +682,20 @@
             <tr>
               <td class="num">25</td>
               <td>
-                <div class="stk-name">IPARK현대산업개발</div>
-                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 294870 · 2026.3Q(CFS)</div>
+                <div class="stk-name">에스넷 <span class="sec-tag">IT서비스·SI</span></div>
+                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 038680 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">18,157억</td>
-              <td class="num">27,550</td>
+              <td class="num">920억</td>
+              <td class="num">4,620</td>
               
-              <td class="num score-cell">67.2</td>
-              <td class="num">7.4x</td>
-              <td class="num">48.5%</td>
-              <td class="num">0.5x</td>
-              <td class="num">9.8%</td>
-              <td class="num pos">+5.1%</td>
-              <td class="num pos">+23.7%</td>
-              <td class="num pos">▲+21.6%</td>
+              <td class="num score-cell">70.8</td>
+              <td class="num">3.6x</td>
+              <td class="num">14.7%</td>
+              <td class="num">0.8x</td>
+              <td class="num">22.7%</td>
+              <td class="num pos">+0.7%</td>
+              <td class="num neg">-3.9%</td>
+              <td class="num pos">▲+25.2%</td>
               <td><span class="badge act-buf">버퍼 존</span></td>
             </tr>
             
@@ -698,20 +703,20 @@
             <tr>
               <td class="num">26</td>
               <td>
-                <div class="stk-name">지앤비에스 에코</div>
-                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 382800 · 2026.3Q(CFS)</div>
+                <div class="stk-name">KTcs <span class="sec-tag">플랫폼·정보</span></div>
+                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 058850 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">1,533억</td>
-              <td class="num">4,815</td>
+              <td class="num">1,064억</td>
+              <td class="num">2,570</td>
               
-              <td class="num score-cell">66.8</td>
-              <td class="num">6.2x</td>
-              <td class="num">23.6%</td>
-              <td class="num">1.2x</td>
-              <td class="num">28.5%</td>
-              <td class="num pos">+8.4%</td>
-              <td class="num neg">-24.5%</td>
-              <td class="num neg">▼-3.7%</td>
+              <td class="num score-cell">69.2</td>
+              <td class="num">1.6x</td>
+              <td class="num">19.7%</td>
+              <td class="num">0.5x</td>
+              <td class="num">7.5%</td>
+              <td class="num pos">+0.5%</td>
+              <td class="num pos">+2.2%</td>
+              <td class="num pos">▲+14.9%</td>
               <td><span class="badge act-buf">버퍼 존</span></td>
             </tr>
             
@@ -719,20 +724,20 @@
             <tr>
               <td class="num">27</td>
               <td>
-                <div class="stk-name">디아이</div>
-                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 003160 · 2026.3Q(CFS)</div>
+                <div class="stk-name">IPARK현대산업개발 <span class="sec-tag">건설</span></div>
+                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 294870 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">8,363억</td>
-              <td class="num">29,550</td>
+              <td class="num">18,190억</td>
+              <td class="num">27,600</td>
               
-              <td class="num score-cell">66.6</td>
-              <td class="num">6.4x</td>
-              <td class="num">9.7%</td>
-              <td class="num">3.4x</td>
-              <td class="num">37.6%</td>
-              <td class="num pos">+12.4%</td>
-              <td class="num neg">-7.1%</td>
-              <td class="num pos">▲+2.2%</td>
+              <td class="num score-cell">69.1</td>
+              <td class="num">7.4x</td>
+              <td class="num">48.4%</td>
+              <td class="num">0.5x</td>
+              <td class="num">9.8%</td>
+              <td class="num pos">+5.1%</td>
+              <td class="num pos">+23.7%</td>
+              <td class="num pos">▲+21.8%</td>
               <td><span class="badge act-buf">버퍼 존</span></td>
             </tr>
             
@@ -740,20 +745,20 @@
             <tr>
               <td class="num">28</td>
               <td>
-                <div class="stk-name">삼천리</div>
-                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 004690 · 2026.3Q(CFS)</div>
+                <div class="stk-name">케이엘넷 <span class="sec-tag">통신</span></div>
+                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 039420 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">5,538억</td>
-              <td class="num">152,700</td>
+              <td class="num">616억</td>
+              <td class="num">2,685</td>
               
-              <td class="num score-cell">66.6</td>
-              <td class="num">6.5x</td>
-              <td class="num">26.9%</td>
-              <td class="num">0.3x</td>
-              <td class="num">14.2%</td>
-              <td class="num pos">+0.4%</td>
-              <td class="num pos">+13.6%</td>
-              <td class="num pos">▲+19.9%</td>
+              <td class="num score-cell">68.6</td>
+              <td class="num">3.1x</td>
+              <td class="num">17.1%</td>
+              <td class="num">0.9x</td>
+              <td class="num">20.7%</td>
+              <td class="num neg">-0.5%</td>
+              <td class="num pos">+2.8%</td>
+              <td class="num pos">▲+1.7%</td>
               <td><span class="badge act-buf">버퍼 존</span></td>
             </tr>
             
@@ -761,20 +766,20 @@
             <tr>
               <td class="num">29</td>
               <td>
-                <div class="stk-name">엔에프씨</div>
-                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 265740 · 2026.3Q(OFS)</div>
+                <div class="stk-name">지앤비에스 에코 <span class="sec-tag">기계·장비</span></div>
+                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 382800 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">1,145억</td>
-              <td class="num">6,410</td>
+              <td class="num">1,531억</td>
+              <td class="num">4,810</td>
               
-              <td class="num score-cell">66.5</td>
-              <td class="num">5.7x</td>
-              <td class="num">10.1%</td>
-              <td class="num">1.5x</td>
-              <td class="num">26.5%</td>
-              <td class="num pos">+1.6%</td>
-              <td class="num pos">+43.9%</td>
-              <td class="num neg">▼-0.2%</td>
+              <td class="num score-cell">68.0</td>
+              <td class="num">6.2x</td>
+              <td class="num">23.6%</td>
+              <td class="num">1.2x</td>
+              <td class="num">28.5%</td>
+              <td class="num pos">+8.4%</td>
+              <td class="num neg">-24.5%</td>
+              <td class="num neg">▼-3.8%</td>
               <td><span class="badge act-buf">버퍼 존</span></td>
             </tr>
             
@@ -782,20 +787,20 @@
             <tr>
               <td class="num">30</td>
               <td>
-                <div class="stk-name">금호타이어</div>
-                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 073240 · 2026.3Q(CFS)</div>
+                <div class="stk-name">디아이 <span class="sec-tag">의료·정밀기기</span></div>
+                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 003160 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">14,966억</td>
-              <td class="num">5,210</td>
+              <td class="num">8,377억</td>
+              <td class="num">29,600</td>
               
-              <td class="num score-cell">66.4</td>
-              <td class="num">4.6x</td>
-              <td class="num">34.0%</td>
-              <td class="num">0.7x</td>
-              <td class="num">26.3%</td>
-              <td class="num pos">+0.1%</td>
-              <td class="num pos">+12.2%</td>
-              <td class="num neg">▼-15.6%</td>
+              <td class="num score-cell">68.0</td>
+              <td class="num">6.7x</td>
+              <td class="num">9.7%</td>
+              <td class="num">3.4x</td>
+              <td class="num">37.6%</td>
+              <td class="num pos">+12.4%</td>
+              <td class="num neg">-7.1%</td>
+              <td class="num pos">▲+2.3%</td>
               <td><span class="badge act-buf">버퍼 존</span></td>
             </tr>
             
@@ -803,13 +808,55 @@
             <tr>
               <td class="num">31</td>
               <td>
-                <div class="stk-name">제일기획</div>
+                <div class="stk-name">세보엠이씨 <span class="sec-tag">건설</span></div>
+                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 011560 · 2026.3Q(CFS)</div>
+              </td>
+              <td class="num">2,340억</td>
+              <td class="num">23,200</td>
+              
+              <td class="num score-cell">67.9</td>
+              <td class="num">2.6x</td>
+              <td class="num">30.0%</td>
+              <td class="num">0.7x</td>
+              <td class="num">14.2%</td>
+              <td class="num pos">+0.5%</td>
+              <td class="num neg">-5.4%</td>
+              <td class="num pos">▲+4.4%</td>
+              <td><span class="badge act-buf">버퍼 존</span></td>
+            </tr>
+            
+
+            <tr>
+              <td class="num">32</td>
+              <td>
+                <div class="stk-name">엔에프씨 <span class="sec-tag">화학·소재</span></div>
+                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 265740 · 2026.3Q(OFS)</div>
+              </td>
+              <td class="num">1,143억</td>
+              <td class="num">6,400</td>
+              
+              <td class="num score-cell">67.9</td>
+              <td class="num">5.7x</td>
+              <td class="num">10.1%</td>
+              <td class="num">1.5x</td>
+              <td class="num">26.5%</td>
+              <td class="num pos">+1.6%</td>
+              <td class="num pos">+43.9%</td>
+              <td class="num neg">▼-0.4%</td>
+              <td><span class="badge act-buf">버퍼 존</span></td>
+            </tr>
+            
+
+            <tr>
+              <td class="num">33</td>
+              <td>
+                <div class="stk-name">제일기획 <span class="sec-tag">광고·전문서비스</span></div>
                 <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 030000 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">19,314억</td>
-              <td class="num">19,470</td>
+              <td class="num">19,304억</td>
+              <td class="num">19,460</td>
               
-              <td class="num score-cell">66.1</td>
+              <td class="num score-cell">67.4</td>
               <td class="num">4.8x</td>
               <td class="num">11.2%</td>
               <td class="num">1.3x</td>
@@ -822,64 +869,22 @@
             
 
             <tr>
-              <td class="num">32</td>
-              <td>
-                <div class="stk-name">더블유게임즈</div>
-                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 192080 · 2026.3Q(CFS)</div>
-              </td>
-              <td class="num">13,149억</td>
-              <td class="num">62,100</td>
-              
-              <td class="num score-cell">65.9</td>
-              <td class="num">1.5x</td>
-              <td class="num">18.6%</td>
-              <td class="num">1.1x</td>
-              <td class="num">14.2%</td>
-              <td class="num pos">+0.6%</td>
-              <td class="num neg">-6.3%</td>
-              <td class="num pos">▲+6.1%</td>
-              <td><span class="badge act-buf">버퍼 존</span></td>
-            </tr>
-            
-
-            <tr>
-              <td class="num">33</td>
-              <td>
-                <div class="stk-name">세보엠이씨</div>
-                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 011560 · 2026.3Q(CFS)</div>
-              </td>
-              <td class="num">2,335억</td>
-              <td class="num">23,150</td>
-              
-              <td class="num score-cell">65.9</td>
-              <td class="num">2.6x</td>
-              <td class="num">30.1%</td>
-              <td class="num">0.7x</td>
-              <td class="num">14.2%</td>
-              <td class="num pos">+0.5%</td>
-              <td class="num neg">-5.4%</td>
-              <td class="num pos">▲+4.2%</td>
-              <td><span class="badge act-buf">버퍼 존</span></td>
-            </tr>
-            
-
-            <tr>
               <td class="num">34</td>
               <td>
-                <div class="stk-name">코나아이</div>
-                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 052400 · 2026.3Q(CFS)</div>
+                <div class="stk-name">금호타이어 <span class="sec-tag">고무·플라스틱</span></div>
+                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 073240 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">6,514억</td>
-              <td class="num">30,600</td>
+              <td class="num">14,995억</td>
+              <td class="num">5,220</td>
               
-              <td class="num score-cell">64.8</td>
-              <td class="num">4.5x</td>
-              <td class="num">22.1%</td>
-              <td class="num">2.3x</td>
-              <td class="num">25.6%</td>
-              <td class="num pos">+0.8%</td>
-              <td class="num neg">-37.0%</td>
-              <td class="num pos">▲+22.7%</td>
+              <td class="num score-cell">67.0</td>
+              <td class="num">5.0x</td>
+              <td class="num">33.9%</td>
+              <td class="num">0.7x</td>
+              <td class="num">26.3%</td>
+              <td class="num pos">+0.1%</td>
+              <td class="num pos">+12.2%</td>
+              <td class="num neg">▼-15.4%</td>
               <td><span class="badge act-buf">버퍼 존</span></td>
             </tr>
             
@@ -887,20 +892,20 @@
             <tr>
               <td class="num">35</td>
               <td>
-                <div class="stk-name">로체시스템즈</div>
+                <div class="stk-name">로체시스템즈 <span class="sec-tag">기계·장비</span></div>
                 <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 071280 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">1,421억</td>
-              <td class="num">9,290</td>
+              <td class="num">1,436억</td>
+              <td class="num">9,390</td>
               
-              <td class="num score-cell">64.8</td>
-              <td class="num">3.5x</td>
+              <td class="num score-cell">66.7</td>
+              <td class="num">3.6x</td>
               <td class="num">2.8%</td>
               <td class="num">0.9x</td>
               <td class="num">18.8%</td>
               <td class="num pos">+1.3%</td>
               <td class="num pos">+20.6%</td>
-              <td class="num pos">▲+22.7%</td>
+              <td class="num pos">▲+24.0%</td>
               <td><span class="badge act-buf">버퍼 존</span></td>
             </tr>
             
@@ -908,13 +913,55 @@
             <tr>
               <td class="num">36</td>
               <td>
-                <div class="stk-name">월덱스</div>
+                <div class="stk-name">삼천리 <span class="sec-tag">전력·가스</span></div>
+                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 004690 · 2026.3Q(CFS)</div>
+              </td>
+              <td class="num">5,534억</td>
+              <td class="num">152,600</td>
+              
+              <td class="num score-cell">66.6</td>
+              <td class="num">7.7x</td>
+              <td class="num">26.9%</td>
+              <td class="num">0.3x</td>
+              <td class="num">14.2%</td>
+              <td class="num pos">+0.4%</td>
+              <td class="num pos">+13.6%</td>
+              <td class="num pos">▲+19.8%</td>
+              <td><span class="badge act-wait">차선 대기</span></td>
+            </tr>
+            
+
+            <tr>
+              <td class="num">37</td>
+              <td>
+                <div class="stk-name">더블유게임즈 <span class="sec-tag">SW·게임·출판</span></div>
+                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 192080 · 2026.3Q(CFS)</div>
+              </td>
+              <td class="num">13,149억</td>
+              <td class="num">62,100</td>
+              
+              <td class="num score-cell">66.0</td>
+              <td class="num">3.3x</td>
+              <td class="num">18.6%</td>
+              <td class="num">1.1x</td>
+              <td class="num">14.2%</td>
+              <td class="num pos">+0.6%</td>
+              <td class="num neg">-6.3%</td>
+              <td class="num pos">▲+6.1%</td>
+              <td><span class="badge act-wait">차선 대기</span></td>
+            </tr>
+            
+
+            <tr>
+              <td class="num">38</td>
+              <td>
+                <div class="stk-name">월덱스 <span class="sec-tag">전자·반도체</span></div>
                 <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 101160 · 2026.3Q(CFS)</div>
               </td>
               <td class="num">4,053억</td>
               <td class="num">24,550</td>
               
-              <td class="num score-cell">64.6</td>
+              <td class="num score-cell">66.0</td>
               <td class="num">3.6x</td>
               <td class="num">15.5%</td>
               <td class="num">1.1x</td>
@@ -927,64 +974,22 @@
             
 
             <tr>
-              <td class="num">37</td>
-              <td>
-                <div class="stk-name">하이트진로</div>
-                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 000080 · 2026.3Q(CFS)</div>
-              </td>
-              <td class="num">11,200억</td>
-              <td class="num">15,970</td>
-              
-              <td class="num score-cell">63.9</td>
-              <td class="num">5.1x</td>
-              <td class="num">4.2%</td>
-              <td class="num">1.0x</td>
-              <td class="num">32.5%</td>
-              <td class="num pos">+0.1%</td>
-              <td class="num pos">+10.6%</td>
-              <td class="num pos">▲+2.4%</td>
-              <td><span class="badge act-wait">차선 대기</span></td>
-            </tr>
-            
-
-            <tr>
-              <td class="num">38</td>
-              <td>
-                <div class="stk-name">하이록코리아</div>
-                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 013030 · 2026.3Q(CFS)</div>
-              </td>
-              <td class="num">3,889억</td>
-              <td class="num">33,050</td>
-              
-              <td class="num score-cell">63.4</td>
-              <td class="num">3.0x</td>
-              <td class="num">8.6%</td>
-              <td class="num">0.8x</td>
-              <td class="num">18.1%</td>
-              <td class="num pos">+0.8%</td>
-              <td class="num neg">-6.0%</td>
-              <td class="num pos">▲+2.6%</td>
-              <td><span class="badge act-wait">차선 대기</span></td>
-            </tr>
-            
-
-            <tr>
               <td class="num">39</td>
               <td>
-                <div class="stk-name">엘티씨</div>
-                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 170920 · 2026.3Q(CFS)</div>
+                <div class="stk-name">명신산업 <span class="sec-tag">자동차·부품</span></div>
+                <div class="stk-sub"><span class="badge-kospi">KOSPI</span> 009900 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">4,067억</td>
-              <td class="num">38,700</td>
+              <td class="num">3,935억</td>
+              <td class="num">7,500</td>
               
-              <td class="num score-cell">63.0</td>
-              <td class="num">5.1x</td>
-              <td class="num">16.0%</td>
-              <td class="num">2.7x</td>
-              <td class="num">27.7%</td>
-              <td class="num pos">+5.6%</td>
-              <td class="num neg">-39.5%</td>
-              <td class="num pos">▲+3.7%</td>
+              <td class="num score-cell">65.8</td>
+              <td class="num">1.8x</td>
+              <td class="num">28.4%</td>
+              <td class="num">0.5x</td>
+              <td class="num">12.9%</td>
+              <td class="num pos">+0.0%</td>
+              <td class="num neg">-24.7%</td>
+              <td class="num neg">▼-0.1%</td>
               <td><span class="badge act-wait">차선 대기</span></td>
             </tr>
             
@@ -992,20 +997,20 @@
             <tr>
               <td class="num">40</td>
               <td>
-                <div class="stk-name">네오팜</div>
-                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 092730 · 2026.3Q(OFS)</div>
+                <div class="stk-name">코나아이 <span class="sec-tag">SW·게임·출판</span></div>
+                <div class="stk-sub"><span class="badge-kosdaq">KOSDAQ</span> 052400 · 2026.3Q(CFS)</div>
               </td>
-              <td class="num">3,751억</td>
-              <td class="num">23,400</td>
+              <td class="num">6,514억</td>
+              <td class="num">30,550</td>
               
-              <td class="num score-cell">63.0</td>
-              <td class="num">9.8x</td>
-              <td class="num">7.8%</td>
-              <td class="num">1.8x</td>
-              <td class="num">45.3%</td>
-              <td class="num pos">+1.2%</td>
-              <td class="num pos">+44.4%</td>
-              <td class="num pos">▲+4.9%</td>
+              <td class="num score-cell">65.7</td>
+              <td class="num">4.5x</td>
+              <td class="num">22.1%</td>
+              <td class="num">2.3x</td>
+              <td class="num">25.6%</td>
+              <td class="num pos">+0.8%</td>
+              <td class="num neg">-37.0%</td>
+              <td class="num pos">▲+22.5%</td>
               <td><span class="badge act-wait">차선 대기</span></td>
             </tr>
             </tbody>
@@ -1015,11 +1020,11 @@
 
   <div id="tab3" class="tab-panel">
     <div class="gate-grid">
-      <div class="gate-box"><div class="g-t">1. 적자·OCF·발생액(&gt;8%) 컷</div><div class="g-n">-194종목</div></div>
-      <div class="gate-box"><div class="g-t">2. 주식수 희석(&gt;+5%) 컷</div><div class="g-n">-54종목</div></div>
-      <div class="gate-box"><div class="g-t">3. 비효율 자산 팽창 컷</div><div class="g-n">-39종목</div></div>
-      <div class="gate-box"><div class="g-t">4. 부채(&gt;200%)·이자보상 컷</div><div class="g-n">-286종목</div></div>
-      <div class="gate-box"><div class="g-t">5. 거래정지·환기 이력 컷</div><div class="g-n">-16종목</div></div>
+      <div class="gate-box"><div class="g-t">1. 적자·OCF·발생액(&gt;8%) 컷</div><div class="g-n">-226종목</div></div>
+      <div class="gate-box"><div class="g-t">2. 주식수 희석(&gt;+5%) 컷</div><div class="g-n">-61종목</div></div>
+      <div class="gate-box"><div class="g-t">3. 비효율 자산 팽창 컷</div><div class="g-n">-43종목</div></div>
+      <div class="gate-box"><div class="g-t">4. 부채(&gt;200%)·순차입/EBIT(&gt;4x)</div><div class="g-n">-135종목</div></div>
+      <div class="gate-box"><div class="g-t">5. 거래정지·환기 이력 컷</div><div class="g-n">-22종목</div></div>
     </div>
     <div class="table-wrap">
       <table>
@@ -1032,7 +1037,7 @@
         </thead>
         <tbody>
         <tr>
-          <td class="strong">2026-Q4_3Q</td>
+          <td class="strong">2026-Q4_3Q <span class="muted">(v1.1)</span></td>
           <td>2026-12-24</td>
           <td><span class="badge act-keep">DEFENSIVE</span></td>
           <td class="num">50%</td>
@@ -1040,7 +1045,7 @@
           <td class="num">+0.00%</td>
           <td class="num">+0.00%</td>
           <td class="num pos strong">+0.00%p</td>
-          <td class="muted">지어소프트, LF, 디지털대성, 빙그레, TYM 외</td>
+          <td class="muted">슈피겐코리아, 지어소프트, LF, 빙그레, 디지털대성 외</td>
           <td class="muted">추적 중 (D+0)</td>
         </tr>
         </tbody>
@@ -1049,7 +1054,7 @@
   </div>
 
   <div class="foot">
-    <span>※ 매매 판단 전 공시(DART) 유상증자·CB·관리종목 지정 공시 유무를 최종 확인하세요.</span>
+    <span>※ 매매 전 DART 최근 공시(유상증자·CB·관리종목) 확인 필수 · v1.1 EV 비지배지분·하한50% &amp; 순차입/EBIT 부실컷 &amp; 업종캡 3 적용</span>
     <span>BM = KOSPI 50% + KOSDAQ 50% 동일가중 기준</span>
   </div>
 
