@@ -27,9 +27,9 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: |
           if [ "${{ github.event.inputs.force_seal }}" = "true" ]; then
-            python kr_smallmid_vqi_pipeline.py --force-seal
+            python -u kr_smallmid_vqi_pipeline.py --force-seal
           else
-            python kr_smallmid_vqi_pipeline.py
+            python -u kr_smallmid_vqi_pipeline.py
           fi
       - name: Commit & Push Outputs
         run: |
@@ -37,7 +37,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/kr_smallmid_vqi_report.html kr_smallmid_vqi_top20.csv kr_smallmid_vqi_full.csv kr_smallmid_signals_log.csv kr_dart_cache.json
           if ! git diff --staged --quiet; then
-            git commit -m "Update KR Small-Mid VQI v1.0 report & sealed log"
+            git commit -m "Update KR Small-Mid VQI v1.1 report & sealed log"
             git pull --rebase
             git push
           fi
